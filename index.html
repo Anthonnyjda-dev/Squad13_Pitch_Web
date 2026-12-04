@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#031b1e">
+  <title>Squad 13 — Assistente de IA para GLPI 11</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><div class="glow glow-a"></div><div class="glow glow-b"></div><div class="mesh"></div></div>
+  <main class="deck" id="deck" aria-label="Apresentação Squad 13">
+    <section class="slide cover active" aria-label="Capa" aria-hidden="false">
+      <div class="cover-orbit" aria-hidden="true"><span class="orb orb-one"></span><span class="orb orb-two"></span><span class="orb orb-three"></span><span class="orbit-core">13</span></div>
+      <div class="slide-body cover-copy">
+        <span class="eyebrow pill reveal">RESIDÊNCIA II · SQUAD 13</span>
+        <h1 class="reveal" style="--d:1">Assistente de IA para a <em>Central de Serviços de TI</em></h1>
+        <p class="hero-sub reveal" style="--d:2">Conhecimento, chamados e ações no GLPI 11 em uma experiência conversacional.</p>
+        <span class="tiny-line reveal" style="--d:3">GLPI 11 <b>·</b> React <b>·</b> FastAPI <b>·</b> MiniLM <b>·</b> Gemini</span>
+      </div>
+      <div class="slide-corner">01 / 12</div>
+    </section>
+
+    <section class="slide split" aria-label="O desafio" aria-hidden="true">
+      <div class="split-paper"><div class="slide-body"><span class="eyebrow ink reveal">01 · CONTEXTO</span><h2 class="ink reveal" style="--d:1">O desafio,<br>como foi colocado.</h2><p class="paper-lead reveal" style="--d:2">A central de TI possui artigos e um histórico de chamados, mas encontrar a informação certa ainda exige buscas manuais.</p></div></div>
+      <div class="split-dark"><div class="slide-body"><span class="eyebrow reveal">NOSSA LEITURA</span><h3 class="split-title reveal" style="--d:1">Responder com base nas fontes. <span>Mostrar de onde veio cada resposta.</span></h3><p class="muted reveal" style="--d:2">A informação precisa ser encontrada, selecionada e apresentada com contexto verificável.</p><div class="signal reveal" style="--d:3"><span class="signal-pulse"></span> Do dado à decisão, sem busca manual extensa</div></div></div>
+    </section>
+
+    <section class="slide persona" aria-label="Persona da demonstração" aria-hidden="true">
+      <div class="slide-body persona-layout">
+        <div class="persona-copy"><span class="eyebrow reveal">02 · PÚBLICO DA DEMONSTRAÇÃO</span><h2 class="reveal" style="--d:1">Uma perspectiva:<br><span class="accent">staff / técnico.</span></h2><p class="muted reveal" style="--d:2">O assistente será demonstrado para quem consulta conhecimento, acompanha chamados e propõe ações no GLPI.</p><blockquote class="reveal" style="--d:3">“Preciso encontrar a informação certa, saber de onde ela veio e conferir qualquer alteração antes de registrá-la no GLPI.”</blockquote></div>
+        <div class="persona-art reveal" style="--d:2"><img src="assets/persona-tecnico.png" alt="Card ilustrativo da persona Alex, técnico de TI, com objetivos e necessidades"><span class="art-caption">Alex · persona ilustrativa</span></div>
+      </div>
+    </section>
+
+    <section class="slide split" aria-label="Fontes de informação" aria-hidden="true">
+      <div class="split-paper"><div class="slide-body"><span class="eyebrow ink reveal">03 · FONTES</span><h2 class="ink reveal" style="--d:1">Um público.<br>Diferentes fontes de informação.</h2><p class="paper-lead reveal" style="--d:2">A pergunta determina o que o assistente precisa consultar.</p></div></div>
+      <div class="split-dark"><div class="slide-body stack-cards"><article class="info-card reveal" style="--d:1"><span class="badge">01 ↗</span><div><h3>Artigos e casos semelhantes</h3><p>MiniLM encontra trechos relacionados à pergunta. A resposta usa as evidências selecionadas.</p></div></article><article class="info-card reveal" style="--d:2"><span class="badge">02 ↗</span><div><h3>Chamados e estatísticas atuais</h3><p>Ferramentas consultam a API do GLPI e aplicam filtros e cálculos em Python.</p></div></article></div></div>
+    </section>
+
+    <section class="slide" aria-label="Por que MiniLM" aria-hidden="true">
+      <div class="slide-body"><span class="eyebrow reveal">04 · RECUPERAÇÃO DE CONHECIMENTO</span><h2 class="center-title reveal" style="--d:1">Por que escolhemos o <span class="accent">MiniLM?</span></h2><div class="four-grid">
+        <article class="glass reveal" style="--d:2"><span class="index">01</span><h3>Entende variações</h3><p>Reconhece perguntas escritas de maneiras diferentes.</p></article>
+        <article class="glass reveal" style="--d:3"><span class="index">02</span><h3>Prepara o índice</h3><p>Os vetores dos textos são calculados na atualização, sem refazer todo o corpus a cada pergunta.</p></article>
+        <article class="glass reveal" style="--d:4"><span class="index">03</span><h3>Seleciona trechos</h3><p>A consulta vira um vetor e recupera poucas evidências relevantes.</p></article>
+        <article class="glass reveal" style="--d:5"><span class="index">04</span><h3>Preserva as fontes</h3><p>Sem evidência suficiente, o assistente pede esclarecimento ou recusa.</p></article>
+      </div><div class="embedding-line reveal" style="--d:6" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    </section>
+
+    <section class="slide process" aria-label="Fluxo de uma pergunta" aria-hidden="true">
+      <div class="slide-body"><span class="eyebrow ink reveal">05 · ORQUESTRAÇÃO</span><h2 class="ink reveal" style="--d:1">Fluxo de uma pergunta</h2><p class="paper-lead reveal" style="--d:2">Do pedido do técnico a uma resposta sustentada por fontes.</p><div class="flow" aria-label="Pergunta, seleção de ferramentas, consulta, resposta">
+        <article class="flow-step reveal" style="--d:2"><b>01</b><h3>Pergunta</h3><p>O técnico descreve o que precisa saber.</p></article>
+        <article class="flow-step reveal" style="--d:3"><b>02</b><h3>Seleção de ferramentas</h3><p>O assistente identifica o tipo de informação necessária.</p></article>
+        <article class="flow-step reveal" style="--d:4"><b>03</b><h3>Consulta</h3><p>Busca artigos e casos, consulta o GLPI ou combina as fontes.</p></article>
+        <article class="flow-step reveal" style="--d:5"><b>04</b><h3>Resposta</h3><p>O Gemini responde com as fontes utilizadas.</p></article>
+      </div></div>
+    </section>
+
+    <section class="slide split" aria-label="Stack tecnológica" aria-hidden="true">
+      <div class="split-paper"><div class="slide-body"><span class="eyebrow ink reveal">06 · ARQUITETURA</span><h2 class="ink reveal" style="--d:1">Stack tecnológica:<br><span class="mint-ink">React + FastAPI</span></h2><p class="paper-lead reveal" style="--d:2">Uma interface de chat para trabalhar sem comandos no terminal.</p></div></div>
+      <div class="split-dark"><div class="slide-body stack-cards"><article class="info-card reveal" style="--d:1"><span class="badge">R</span><div><h3>Interface React</h3><p>Exibe conversa, fontes consultadas e prévia das ações.</p></div></article><article class="info-card reveal" style="--d:2"><span class="badge">Py</span><div><h3>API Python + FastAPI + Uvicorn</h3><p>Gerencia sessões e regras; consulta GLPI, recupera com MiniLM e envia evidências ao Gemini. SQLite guarda o estado das ações.</p></div></article></div></div>
+    </section>
+
+    <section class="slide demo" aria-label="Demonstração" aria-hidden="true">
+      <div class="slide-body"><span class="eyebrow reveal">07 · DEMONSTRAÇÃO</span><h2 class="center-title reveal" style="--d:1">Do chat à <span class="accent">ação confirmada.</span></h2><p class="center-intro reveal" style="--d:2">Pergunta sobre um procedimento, resposta com fonte, consulta de chamados e prévia antes da confirmação.</p>
+        <div class="demo-stage reveal" style="--d:3"><div class="demo-top"><span class="window-dots"><i></i><i></i><i></i></span><span>DEMONSTRAÇÃO DA INTERFACE REACT</span><span>GLPI 11</span></div><div class="demo-inner" id="demoInner"><div class="demo-chat"><div class="bubble user">Como resolvo este chamado?</div><div class="bubble bot"><span class="spark">✦</span> Encontrei um procedimento e um caso semelhante. Veja as fontes antes de prosseguir.<small>Artigo #104 · Chamado resolvido #287</small></div><div class="action-preview"><b>Prévia de ação</b><span>Abertura de chamado · aguardando confirmação</span><div><i>Cancelar</i><i>Confirmar</i></div></div></div><div class="demo-upload"><span class="play-symbol">▶</span><strong>Insira sua gravação aqui</strong><p>Use o botão para abrir um vídeo local. Ele aparece somente neste navegador.</p><button type="button" id="pickVideo">Escolher vídeo</button><input type="file" id="videoFile" accept="video/*" hidden></div></div></div>
+      </div>
+    </section>
+
+    <section class="slide backlog" aria-label="Backlog e organização" aria-hidden="true">
+      <div class="slide-body narrow"><span class="eyebrow reveal">08 · EXECUÇÃO</span><h2 class="center-title reveal" style="--d:1">Backlog e organização <span class="accent">do squad.</span></h2><div class="stack-cards wide"><article class="info-card reveal" style="--d:2"><span class="badge">01 ↗</span><div><h3>Divisão por áreas</h3><p>Integração GLPI, sessões e interface, ingestão, recuperação, consultas, casos semelhantes, ações e validação final.</p></div></article><article class="info-card reveal" style="--d:3"><span class="badge">02 ↗</span><div><h3>Integração contínua</h3><p>Tarefas acompanhadas no Notion e integradas na branch <code>dev_v2</code>.</p></div></article><a class="info-card link-card reveal" style="--d:4" href="https://www.figma.com/board/CvEnSv5m1xtyWhGnjiJwlZ/BACKLOG---SQUAD-13?node-id=0-1" target="_blank" rel="noopener noreferrer"><span class="badge">↗</span><div><h3>Acessar o backlog</h3><p>Abra o quadro de planejamento do Squad 13.</p></div></a></div></div>
+    </section>
+
+    <section class="slide risks" aria-label="Regras de comportamento e riscos" aria-hidden="true">
+      <div class="slide-body narrow"><span class="eyebrow reveal">09 · CONFIANÇA</span><h2 class="center-title reveal" style="--d:1">Regras de comportamento <span class="accent">e riscos.</span></h2><div class="stack-cards wide"><article class="info-card reveal" style="--d:2"><span class="badge">01 ↗</span><div><h3>Evidência antes da resposta</h3><p>Citar somente artigos ou chamados que sustentem a resposta. Sem evidência suficiente, pedir detalhes ou recusar.</p></div></article><article class="info-card reveal" style="--d:3"><span class="badge">02 ↗</span><div><h3>Confirmação antes da escrita</h3><p>Mostrar prévia exata e receber confirmação explícita antes de abrir chamado ou adicionar acompanhamento público.</p></div></article><article class="info-card reveal" style="--d:4"><span class="badge">03 ↗</span><div><h3>Falhas sem ambiguidade</h3><p>Informar erros de autenticação, indisponibilidade da API e consultas incompletas sem apresentar resultados parciais como completos.</p></div></article></div></div>
+    </section>
+
+    <section class="slide squad" aria-label="Nosso squad" aria-hidden="true">
+      <div class="slide-body"><span class="eyebrow reveal">10 · EQUIPE</span><h2 class="reveal" style="--d:1">Nosso <span class="accent">squad.</span></h2><p class="muted reveal" style="--d:2">Pessoas que contribuíram para o desenvolvimento e a integração do projeto.</p><div class="team-grid" aria-label="Integrantes mencionados no projeto"><span class="team-member reveal" style="--d:2">Anthonny José</span><span class="team-member reveal" style="--d:3">Júlio Arthur</span><span class="team-member reveal" style="--d:4">João</span><span class="team-member reveal" style="--d:5">Gustavo</span><span class="team-member reveal" style="--d:6">Isabela</span><span class="team-member reveal" style="--d:7">Frankson</span><span class="team-member reveal" style="--d:8">Matheus</span><span class="team-member reveal" style="--d:9">Maria Eduarda</span><span class="team-member reveal" style="--d:10">Arthur Batalha</span><span class="team-member reveal" style="--d:11">Thaissa</span></div></div>
+    </section>
+
+    <section class="slide end" aria-label="Encerramento" aria-hidden="true"><div class="end-shapes" aria-hidden="true"><span></span><span></span><span></span></div><div class="slide-body"><span class="eyebrow reveal">RESIDÊNCIA II · SQUAD 13</span><h1 class="reveal" style="--d:1">Obrigado<span class="accent">!</span></h1><p class="hero-sub reveal" style="--d:2">Assistente de IA para a Central de Serviços de TI · GLPI 11</p><div class="end-line reveal" style="--d:3"></div></div></section>
+  </main>
+  <nav class="controls" aria-label="Controles da apresentação"><div class="progress" role="progressbar" aria-label="Progresso da apresentação" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1"><span id="progressFill"></span></div><div class="control-row"><div class="control-left"><span id="counter">01 / 12</span><span class="keyboard-hint">← → para navegar · F para tela cheia</span></div><div class="control-right"><button type="button" id="prev" aria-label="Slide anterior">←</button><button type="button" id="next" aria-label="Próximo slide">→</button><button type="button" id="fullscreen" aria-label="Alternar tela cheia">⛶</button></div></div></nav>
+</body>
+</html>
