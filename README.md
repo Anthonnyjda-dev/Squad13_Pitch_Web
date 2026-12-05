@@ -16,6 +16,6 @@ Extraia o ZIP e abra `index.html` no navegador. Os arquivos devem permanecer na 
 
 No slide 8, o botão **Escolher vídeo** permite carregar localmente a gravação da demonstração. O vídeo fica somente na sessão atual do navegador; o arquivo não é enviado nem incluído no ZIP. Para incorporar uma gravação permanente, substitua a área `#demoInner` em `index.html` por uma tag `<video src="assets/demonstracao.mp4" controls playsinline>` e adicione o MP4 à pasta `assets`.
 
-O slide da persona usa a imagem ilustrativa aprovada. O slide da equipe usa nomes conhecidos do projeto em lugar das fotografias do Canva. Revise os nomes antes de apresentar.
+O slide da persona usa a imagem ilustrativa aprovada. O slide da equipe usa as fotografias em `assets/team/`, associadas aos nomes dos integrantes.
 
 As fontes do Google são opcionais; sem internet o navegador usa as fontes de sistema.
