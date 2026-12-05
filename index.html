@@ -43,12 +43,12 @@
       <div class="split-dark"><div class="slide-body stack-cards"><article class="info-card reveal" style="--d:1"><span class="badge">01 ↗</span><div><h3>Artigos e casos semelhantes</h3><p>MiniLM encontra trechos relacionados à pergunta. A resposta usa as evidências selecionadas.</p></div></article><article class="info-card reveal" style="--d:2"><span class="badge">02 ↗</span><div><h3>Chamados e estatísticas atuais</h3><p>Ferramentas consultam a API do GLPI e aplicam filtros e cálculos em Python.</p></div></article></div></div>
     </section>
 
-    <section class="slide" aria-label="Por que MiniLM" aria-hidden="true">
+    <section class="slide minilm-slide" aria-label="Por que MiniLM" aria-hidden="true">
       <div class="slide-body"><span class="eyebrow reveal">04 · RECUPERAÇÃO DE CONHECIMENTO</span><h2 class="center-title reveal" style="--d:1">Por que escolhemos o <span class="accent">MiniLM?</span></h2><div class="four-grid">
-        <article class="glass reveal" style="--d:2"><span class="index">01</span><h3>Entende variações</h3><p>Reconhece perguntas escritas de maneiras diferentes.</p></article>
-        <article class="glass reveal" style="--d:3"><span class="index">02</span><h3>Prepara o índice</h3><p>Os vetores dos textos são calculados na atualização, sem refazer todo o corpus a cada pergunta.</p></article>
-        <article class="glass reveal" style="--d:4"><span class="index">03</span><h3>Seleciona trechos</h3><p>A consulta vira um vetor e recupera poucas evidências relevantes.</p></article>
-        <article class="glass reveal" style="--d:5"><span class="index">04</span><h3>Preserva as fontes</h3><p>Sem evidência suficiente, o assistente pede esclarecimento ou recusa.</p></article>
+        <article class="glass reveal" style="--d:2"><span class="index">01 · BUSCA SEMÂNTICA</span><h3>Texto → vetor</h3><p>MiniLM transforma perguntas e trechos dos artigos em vetores para encontrar fontes relacionadas pelo sentido.</p></article>
+        <article class="glass reveal" style="--d:3"><span class="index">02 · ESCOLHA TÉCNICA</span><h3>Execução local</h3><p>Roda em CPU no hardware do squad e integra a busca em Python com <code>sentence-transformers</code>.</p></article>
+        <article class="glass reveal" style="--d:4"><span class="index">03 · ÍNDICE REUTILIZADO</span><h3>Vetores reutilizados</h3><p>Os vetores dos artigos são reutilizados. A cada pergunta, calcula-se apenas o vetor da consulta.</p></article>
+        <article class="glass reveal" style="--d:5"><span class="index">04 · RESPOSTA COM FONTES</span><h3>MiniLM → Gemini</h3><p>MiniLM recupera as fontes. Gemini gera a resposta fundamentada nelas.</p></article>
       </div><div class="embedding-line reveal" style="--d:6" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
     </section>
 
@@ -61,9 +61,9 @@
       </div></div>
     </section>
 
-    <section class="slide split" aria-label="Stack tecnológica" aria-hidden="true">
+    <section class="slide split architecture-slide" aria-label="Stack tecnológica" aria-hidden="true">
       <div class="split-paper"><div class="slide-body"><span class="eyebrow ink reveal">06 · ARQUITETURA</span><h2 class="ink reveal" style="--d:1">Stack tecnológica:<br><span class="mint-ink">React + FastAPI</span></h2><p class="paper-lead reveal" style="--d:2">Uma interface de chat para trabalhar sem comandos no terminal.</p></div></div>
-      <div class="split-dark"><div class="slide-body stack-cards"><article class="info-card reveal" style="--d:1"><span class="badge">R</span><div><h3>Interface React</h3><p>Exibe conversa, fontes consultadas e prévia das ações.</p></div></article><article class="info-card reveal" style="--d:2"><span class="badge">Py</span><div><h3>API Python + FastAPI + Uvicorn</h3><p>Gerencia sessões e regras; consulta GLPI, recupera com MiniLM e envia evidências ao Gemini. SQLite guarda o estado das ações.</p></div></article></div></div>
+      <div class="split-dark"><div class="slide-body stack-cards"><article class="info-card reveal" style="--d:1"><span class="badge tech-logo"><img src="assets/logos/react.png" alt=""></span><div><h3>Interface React</h3><p>Exibe conversa, fontes consultadas e prévia das ações.</p></div></article><article class="info-card reveal" style="--d:2"><span class="badge tech-logo"><img src="assets/logos/python.png" alt=""></span><div><h3>API Python + FastAPI + Uvicorn</h3><p>Gerencia sessões e regras; consulta GLPI, recupera com MiniLM e envia evidências ao Gemini. SQLite guarda o estado das ações.</p></div></article></div></div>
     </section>
 
     <section class="slide demo" aria-label="Demonstração" aria-hidden="true">
