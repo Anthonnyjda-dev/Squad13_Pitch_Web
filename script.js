@@ -5,6 +5,7 @@ const counter = document.querySelector('#counter');
 const prev = document.querySelector('#prev');
 const next = document.querySelector('#next');
 const full = document.querySelector('#fullscreen');
+const demoVideo = document.querySelector('.demo-inner video');
 let current = 0;
 const pad = n => String(n).padStart(2, '0');
 
@@ -12,6 +13,7 @@ function show(index, { updateHash = true } = {}) {
   const target = Math.max(0, Math.min(slides.length - 1, index));
   if (target === current && slides[target].classList.contains('active')) return;
   current = target;
+  if (!slides[target].contains(demoVideo)) demoVideo.pause();
   slides.forEach((slide, i) => {
     slide.classList.toggle('active', i === current);
     slide.classList.toggle('past', i < current);
@@ -30,7 +32,7 @@ function show(index, { updateHash = true } = {}) {
 prev.addEventListener('click', () => show(current - 1));
 next.addEventListener('click', () => show(current + 1));
 document.addEventListener('keydown', e => {
-  if (e.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT|VIDEO)$/.test(e.target.tagName)) return;
   if (['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); show(current + 1); }
   else if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); show(current - 1); }
   else if (e.key === 'Home') { e.preventDefault(); show(0); }
@@ -61,26 +63,6 @@ window.addEventListener('hashchange', () => {
   const match = /^#slide-(\d+)$/.exec(location.hash);
   if (match) show(Number(match[1]) - 1, { updateHash: false });
 });
-
-const picker = document.querySelector('#videoFile');
-let videoURL = null;
-document.querySelector('#pickVideo').addEventListener('click', () => picker.click());
-picker.addEventListener('change', () => {
-  const file = picker.files?.[0];
-  if (!file) return;
-  if (videoURL) URL.revokeObjectURL(videoURL);
-  videoURL = URL.createObjectURL(file);
-  const inner = document.querySelector('#demoInner');
-  inner.replaceChildren();
-  const video = document.createElement('video');
-  video.src = videoURL;
-  video.controls = true;
-  video.playsInline = true;
-  video.setAttribute('aria-label', 'Gravação da demonstração');
-  inner.classList.add('has-video');
-  inner.append(video);
-});
-window.addEventListener('beforeunload', () => { if (videoURL) URL.revokeObjectURL(videoURL); });
 
 const match = /^#slide-(\d+)$/.exec(location.hash);
 show(match ? Number(match[1]) - 1 : 0, { updateHash: false });
